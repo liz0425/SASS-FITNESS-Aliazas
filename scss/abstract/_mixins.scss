@@ -19,7 +19,7 @@
 
 @mixin gridCustom($columns, $gap) {
     display: grid;
-    grid-template-columns: columns;
+    grid-template-columns: $columns;
     gap: $gap;
 }
 
