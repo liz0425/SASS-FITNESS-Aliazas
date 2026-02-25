@@ -3,8 +3,10 @@
 .aboutBanner {
   padding: 4rem 0;
   color: $clr--dark;
-
   &__top {
+    @include mediaQuery(520px){
+      flex-direction: column;
+    }
     @include between;
     margin-bottom: 1rem;
     h1 {
@@ -12,9 +14,13 @@
       margin-top: 2rem;
       max-width: 50rem;
     }
+    &--left{
+      max-width: 100rem; 
+    }
     &--right{
         max-width: 40rem;
     }
+
   }
   &__bottom {
     &--a{
@@ -40,9 +46,15 @@
       "a c"
       "b c";
     gap: 1rem;
+    @include mediaQuery(520px){
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "a"
+        "b"
+        "c";
   }
 }
-
+}
 .aboutValues{
     padding: 4rem 0;
     color: $clr--light;
@@ -52,11 +64,21 @@
     max-width: 80rem;
     text-align: left;
     margin: 0 auto;
+    @include mediaQuery(520px){
+      grid-template-columns: 1fr;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
 
     .cardIcon {
         display: flex;
         justify-content: center;
         gap: 4rem;
+        @include mediaQuery(520px){
+          flex-direction: column;
+        @include centerAll;
+        }
 
     }
    }
@@ -66,5 +88,13 @@
     padding: 4rem 0;
     &____map{
     margin-bottom: 3rem;
+    }
+    @include mediaQuery(520px){
+      grid-template-columns: 1fr;
+      &__map iframe{
+      width: 100%;
+      height: 400px; 
+    
+    }
 }
 }

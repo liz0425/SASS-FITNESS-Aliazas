@@ -1426,6 +1426,12 @@ img {
   align-items: center;
   gap: 3rem;
 }
+@media screen and (max-width: 520px) {
+  .listButton {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
 
 .title {
   max-width: 40rem;
@@ -1456,7 +1462,69 @@ img {
   gap: 3rem;
 }
 .header__nav ul li a {
+  color: #0e1516;
   font-weight: 600;
+}
+@media screen and (max-width: 520px) {
+  .header__nav ul li a {
+    color: #ffffff;
+  }
+}
+@media screen and (max-width: 520px) {
+  .header__nav ul {
+    background-color: #0e1516;
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    right: -100%;
+    z-index: 999;
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    text-align: center;
+    transition: all 0.5s ease;
+    padding-top: 3rem;
+  }
+}
+@media screen and (max-width: 520px) {
+  .header__nav.open ul {
+    right: 0;
+    transition: all 0.5s ease;
+  }
+}
+.header .toggle__menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.header .toggle__menu span {
+  background-color: #0e1516;
+  width: 3rem;
+  height: 0.3rem;
+  border: 2px solid #0e1516;
+  border-radius: 1rem;
+  display: block;
+}
+@media screen and (max-width: 520px) {
+  .header .toggle__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .header .toggle__menu.open span:first-child {
+    transform: translate(0, 10px) rotate(225deg);
+    transition: 0.5s ease;
+  }
+  .header .toggle__menu.open span:nth-child(2) {
+    opacity: 0;
+    transition: 0.5s ease;
+  }
+  .header .toggle__menu.open span:last-child {
+    transform: translate(0, -14.5px) rotate(-225deg);
+    transition: 0.5s ease;
+  }
 }
 
 .footer {
@@ -1483,8 +1551,14 @@ img {
 .homeBanner__wrapper {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1 rem;
+  gap: 1rem;
   align-items: center;
+}
+@media screen and (max-width: 520px) {
+  .homeBanner__wrapper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
 }
 .homeBanner__left small {
   text-transform: uppercase;
@@ -1506,6 +1580,12 @@ img {
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   align-items: center;
+}
+@media screen and (max-width: 520px) {
+  .homeAbout__wrapper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
 }
 .homeAbout--a {
   grid-area: a;
@@ -1555,16 +1635,42 @@ img {
 }
 .homeTrainer__title h2 {
   max-width: 40rem;
+  text-align: center;
+}
+@media screen and (max-width: 520px) {
+  .homeTrainer__title {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
 }
 .homeTrainer__cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
+@media screen and (max-width: 520px) {
+  .homeTrainer__cards {
+    grid-template-columns: 1fr;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+.btn--text {
+  color: #ffffff;
+  transition: 0.5s ease;
+}
 
 .aboutBanner {
   padding: 4rem 0;
   color: #0e1516;
+}
+@media screen and (max-width: 520px) {
+  .aboutBanner__top {
+    flex-direction: column;
+  }
 }
 .aboutBanner__top {
   display: flex;
@@ -1576,6 +1682,9 @@ img {
   line-height: 4rem;
   margin-top: 2rem;
   max-width: 50rem;
+}
+.aboutBanner__top--left {
+  max-width: 100rem;
 }
 .aboutBanner__top--right {
   max-width: 40rem;
@@ -1613,6 +1722,12 @@ img {
   grid-template-areas: "a c" "b c";
   gap: 1rem;
 }
+@media screen and (max-width: 520px) {
+  .aboutBanner__bottom {
+    grid-template-columns: 1fr;
+    grid-template-areas: "a" "b" "c";
+  }
+}
 
 .aboutValues {
   padding: 4rem 0;
@@ -1627,10 +1742,27 @@ img {
   text-align: left;
   margin: 0 auto;
 }
+@media screen and (max-width: 520px) {
+  .aboutValues__cards {
+    grid-template-columns: 1fr;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+  }
+}
 .aboutValues__cards .cardIcon {
   display: flex;
   justify-content: center;
   gap: 4rem;
+}
+@media screen and (max-width: 520px) {
+  .aboutValues__cards .cardIcon {
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .aboutLocation {
@@ -1643,6 +1775,15 @@ img {
 .aboutLocation____map {
   margin-bottom: 3rem;
 }
+@media screen and (max-width: 520px) {
+  .aboutLocation {
+    grid-template-columns: 1fr;
+  }
+  .aboutLocation__map iframe {
+    width: 100%;
+    height: 400px;
+  }
+}
 
 .contactBanner {
   padding: 4rem 0;
@@ -1652,10 +1793,22 @@ img {
   max-width: 50rem;
   margin-bottom: 2rem;
 }
+@media screen and (max-width: 520px) {
+  .contactBanner__title {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
 .contactBanner__wrapper {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 5rem;
+}
+@media screen and (max-width: 520px) {
+  .contactBanner__wrapper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
 }
 .contactBanner__left form {
   display: flex;
@@ -1686,6 +1839,11 @@ img {
   flex-direction: row;
   gap: 2rem;
 }
+@media screen and (max-width: 520px) {
+  .contactBanner__left--name {
+    grid-template-columns: 1fr;
+  }
+}
 .contactBanner__right {
   padding: 4rem;
   background-color: #ffffff;
@@ -1694,6 +1852,13 @@ img {
   height: fit-content;
   width: -moz-fit-content;
   width: fit-content;
+}
+@media screen and (max-width: 520px) {
+  .contactBanner__right {
+    width: 100%;
+    padding: 2rem;
+    margin: 0 auto;
+  }
 }
 .contactBanner__right::after {
   position: absolute;
@@ -1706,6 +1871,11 @@ img {
   bottom: 1rem;
   z-index: -9;
 }
+@media screen and (max-width: 520px) {
+  .contactBanner__right::after {
+    display: none;
+  }
+}
 
 .contactFaq {
   padding: 4rem 0;
@@ -1714,6 +1884,18 @@ img {
   display: flex;
   flex-direction: row;
   gap: 5rem;
+}
+@media screen and (max-width: 520px) {
+  .contactFaq__wrapper {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 520px) {
+  .contactFaq__left {
+    grid-template-columns: 1fr;
+    text-align: center;
+    max-width: 100%;
+  }
 }
 .contactFaq__left {
   max-width: 30rem;
@@ -1737,8 +1919,15 @@ img {
 .contactFaq__item--answer {
   max-height: 0;
   overflow: hidden;
-  opacity: 0;
+  opacity: 1;
   transition: 0.5s ease;
+  margin-top: 1rem;
+}
+.contactFaq__item.active i {
+  transform: rotate(180deg);
+}
+.contactFaq__item.active .contactFaq__item.active {
+  max-height: 1000px;
 }
 
 .tns-outer {
